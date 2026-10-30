@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alyxruntime"
+version = "0.7.0"
+description = "Use any remote machine's CPU/GPU as a Jupyter runtime over a Cloudflare tunnel, Colab-style, from the command line or Python."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["requests>=2.28", "websocket-client>=1.4"]
+
+[project.optional-dependencies]
+# needed only on the machine that SHARES its CPU/GPU (`alyxruntime stream`)
+host = ["jupyter_server>=2.0", "ipykernel>=6.0"]
+# adds the JupyterLab web UI at /lab on the host
+lab = ["jupyter_server>=2.0", "ipykernel>=6.0", "jupyterlab>=4.0"]
+
+[project.scripts]
+alyxruntime = "alyxruntime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["alyxruntime*"]
+
+[tool.setuptools.package-data]
+alyxruntime = ["ui/*.html"]
