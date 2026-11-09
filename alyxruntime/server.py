@@ -284,9 +284,17 @@ def serve(allowed_ip: Optional[List[str]] = None, host: str = "0.0.0.0", port: O
     internal = _free_port()
     env = dict(os.environ, JUPYTER_TOKEN=token)  # env, not argv, so it's not visible in `ps`
     logf = open(home() / "jupyter.log", "w")
-    cmd = [sys.executable, "-m", "jupyter_server", "--no-browser",
-           "--ServerApp.ip=127.0.0.1", "--ServerApp.port=%d" % internal, "--ServerApp.port_retries=0",
-           "--ServerApp.allow_remote_access=True", "--ServerApp.root_dir=" + root]
+    cmd = [
+        sys.executable,
+        "-m", "jupyter_server",
+        "--no-browser",
+        "--ServerApp.ip=127.0.0.1",
+        "--ServerApp.port=%d" % internal,
+        "--ServerApp.port_retries=0",
+        "--ServerApp.allow_remote_access=True",
+        "--ServerApp.allow_origin=*",
+        "--ServerApp.root_dir=" + root,
+    ]
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         cmd.append("--allow-root")  # common on Docker / cloud GPU boxes
         print("! Running as root: connected clients get root-level code execution.", flush=True)
