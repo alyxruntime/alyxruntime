@@ -209,7 +209,7 @@ def build_parser():
     s.add_argument("--allowed_ip", "--allowed-ip", nargs="+", action="extend", metavar="IP",
                    help="client IP(s) or CIDR range(s) allowed to connect, e.g. 203.0.113.7 10.0.0.0/24; "
                         "or the word 'all' to allow any IP (token is then the only protection)")
-    s.add_argument("--allow-any", action="store_true", help="accept any IP (token is the only protection)")
+    s.add_argument("--allow_any", action="store_true", help="accept any IP (token is the only protection)")
     s.add_argument("--no-tunnel", dest="tunnel", action="store_false",
                    help="don't use Cloudflare; listen directly on --host:--port (you handle NAT/TLS)")
     s.add_argument("--tunnel-token", help="run a NAMED Cloudflare tunnel (stable hostname) with this token; "

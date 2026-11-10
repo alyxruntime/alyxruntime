@@ -77,7 +77,7 @@ alyxruntime stream --tunnel-token <TOKEN> --public-url https://gpu.example.com -
 | flag | meaning |
 |---|---|
 | `--allowed_ip IP [IP...]` | public IPs / CIDR ranges (v4 or v6) allowed to connect, as seen by Cloudflare, or the word `all` (same as `--allow-any`). **Required** in tunnel mode. |
-| `--allow-any` | accept any IP (the token is then your only protection) |
+| `--allow_any` | accept any IP (the token is then your only protection) |
 | `--no-tunnel` | skip Cloudflare; listen directly on `--host:--port` (you handle NAT; loopback is always allowed in this mode) |
 | `--install-cloudflared` | download `cloudflared` automatically if it's missing |
 | `--tunnel-token` / `--public-url` / `--port` | use a named tunnel with a stable hostname (see above) |
